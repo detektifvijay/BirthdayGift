@@ -516,8 +516,13 @@ button {
     }
 
     .photo {
-        min-height: 140px;
-        padding: 6px;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    outline: 3px solid #e8a9c8;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     }
 
     .photo img {
@@ -625,17 +630,17 @@ button {
 
         <div class="gallery">
             <div class="photo">
-                <img src="foto1.png" alt="Sweet moment" style="width: 250px; border-radius: 15px;">
+                <img src="foto1.png" alt="Sweet moment">
                 <span>Sweet moment</span>
             </div>
 
             <div class="photo">
-                <img src="foto2.png" alt="Lovely day" style="width: 250px; border-radius: 15px;">
+                <img src="foto2.png" alt="Lovely day">
                 <span>Lovely day</span>
             </div>
 
             <div class="photo">
-                <img src="foto1.png" alt="Forevee" style="width: 250px; border-radius: 15px;">
+                <img src="foto1.png" alt="Forever">
                 <span>Forever</span>
             </div>
         </div>
