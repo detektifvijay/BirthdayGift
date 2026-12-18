@@ -71,7 +71,7 @@ button {
 }
 
 .page {
-    position: absolute;
+    position: fixed;
     inset: 0;
     min-height: 100vh;
     display: none;
@@ -809,7 +809,9 @@ button {
 </div>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="bgMusic" loop></audio>
+<audio id="bgMusic" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 let currentPage = 1;
@@ -817,29 +819,41 @@ const totalPages = 7;
 
 function updateNavigation() {
     document.querySelectorAll('.page').forEach((page, index) => {
-        page.classList.toggle('active', index + 1 === currentPage);
+        page.classList.toggle(
+            'active',
+            index + 1 === currentPage
+        );
     });
 
     document.querySelectorAll('.dot').forEach((dot, index) => {
-        dot.classList.toggle('active', index + 1 === currentPage);
+        dot.classList.toggle(
+            'active',
+            index + 1 === currentPage
+        );
     });
 
     document.getElementById('pageCount').textContent =
         String(currentPage).padStart(2, '0') + ' / 07';
 
-    document.getElementById('prevBtn').disabled = currentPage === 1;
-    document.getElementById('nextBtn').disabled = currentPage === totalPages;
+    document.getElementById('prevBtn').disabled =
+        currentPage === 1;
+
+    document.getElementById('nextBtn').disabled =
+        currentPage === totalPages;
 }
 
 function goTo(page) {
     currentPage = Math.max(1, Math.min(totalPages, page));
+
     updateNavigation();
-    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    document.querySelector('.page.active')
+        .scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function changePage(direction) {
     goTo(currentPage + direction);
-}
+    }
 
 // Keyboard navigation
 document.addEventListener('keydown', function(e) {
@@ -884,28 +898,31 @@ function createParticle() {
 setInterval(createParticle, 650);
 
 // Music controls
-const music = document.getElementById('bgMusic'); music.src = "lagu.mp3";
+const music = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 
 let musicPlaying = false;
 
-function toggleMusic() {
+async function toggleMusic() {
     if (musicPlaying) {
         music.pause();
         musicPlaying = false;
         musicBtn.textContent = '♫ Music OFF';
-    } else {
-        if (!music.src) {
-            alert('Tambahkan file musik terlebih dahulu. Lihat petunjuk di bawah kode!');
-            return;
-        }
+        return;
+    }
 
-        music.play().then(() => {
-            musicPlaying = true;
-            musicBtn.textContent = '♫ Music ON';
-        }).catch(() => {
-            alert('Musik belum bisa diputar. Coba pilih file audio lain.');
-        });
+    try {
+        await music.play();
+
+        musicPlaying = true;
+        musicBtn.textContent = '♫ Music ON';
+
+    } catch (error) {
+        console.error('Music error:', error);
+
+        alert(
+            'Musik gagal diputar. Periksa lokasi file dan format audio.'
+        );
     }
 }
 
