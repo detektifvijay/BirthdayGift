@@ -502,6 +502,7 @@ button {
     font-size: 11px;
 }
 
+
 @media(max-width:480px) {
     .page {
         padding: 65px 18px 90px;
@@ -512,21 +513,23 @@ button {
     }
 
     .gallery {
-        gap: 8px;
+        gap: 15px;
+        padding: 20px 10px 30px;
     }
 
     .photo {
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid white;
-    outline: 3px solid #e8a9c8;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        flex: 0 0 150px;
+        width: 150px;
     }
 
     .photo img {
-        height: 100px;
+        width: 150px;
+        height: 150px;
+    }
+
+    .photo span {
+        font-size: 22px;
+        margin-top: 12px;
     }
 
     .counter {
